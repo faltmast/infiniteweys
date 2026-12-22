@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>infinite weys · Larissa Weyres</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Astrologie, Embodiment und Rituale. Larissa Weyres begleitet Frauen zurück in ihren Körper und zu ihrer eigenen Wahrheit. 1:1 und im Kreis, online und in Berlin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Archivo+Narrow:wght@400;500&family=IBM+Plex+Mono:ital,wght@0,300;0,400;1,300&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<style>
+  :root{
+    --ungebleicht:#E6DDCD; --oliv:#7C7F62; --salbei:#B4B79A; --lehm:#896352;
+    --sepia:#3B2B22; --hell:#EFE9DE; --olivdruck:#E4E8CC; --lehmdruck:#FBF0E4; --salbeidruck:#33362A;
+    --kupfer:#A4532F;
+    --pad:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{background:var(--ungebleicht) url(assets/ungebleicht.jpg);background-size:600px;color:var(--sepia);font-family:Newsreader,Georgia,serif;font-weight:300;font-size:21px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  i.ph-light{font-size:1.6em;line-height:1}
+
+  /* Typo-System */
+  .wm,.disp{font-family:Italiana,serif;font-weight:400;-webkit-text-stroke:.024em currentColor;line-height:.98;letter-spacing:.005em}
+  .lab{font-family:"Archivo Narrow",sans-serif;font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+  .mono{font-family:"IBM Plex Mono",monospace;font-weight:300}
+  .monoi{font-family:"IBM Plex Mono",monospace;font-weight:300;font-style:italic}
+  .it{font-family:Newsreader,serif;font-style:italic;font-weight:300}
+  .num{font-family:"IBM Plex Mono",monospace;font-weight:300;font-size:13px;letter-spacing:.04em}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+  section{position:relative}
+  .tex-oliv{background:linear-gradient(rgba(38,40,26,.3),rgba(38,40,26,.3)),url(assets/oliv.jpg) var(--oliv);background-size:auto,600px;color:var(--olivdruck)}
+  .tex-lehm{background:linear-gradient(rgba(45,28,20,.18),rgba(45,28,20,.18)),url(assets/lehm.jpg) var(--lehm);background-size:auto,600px;color:var(--lehmdruck)}
+  .tex-salbei{background:var(--salbei) url(assets/salbei.jpg);background-size:600px;color:var(--salbeidruck)}
+  .tex-paper{background:var(--ungebleicht) url(assets/ungebleicht.jpg);background-size:600px;color:var(--sepia)}
+
+  .btn{display:inline-flex;align-items:center;gap:14px;padding:16px 28px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-family:"Archivo Narrow",sans-serif;font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s}
+  .btn .d{width:7px;height:7px;border-radius:50%;background:var(--kupfer)}
+  .btn:hover{background:currentColor}
+  .btn:hover span{color:var(--btn-ink,var(--ungebleicht))}
+  .hero,.diff,.end,.tex-oliv,.tex-lehm{--btn-ink:#2A211C}
+  .tex-oliv p,.tex-oliv li,.tex-lehm p,.tex-lehm li,.tex-salbei p,.tex-salbei li,.diff p{font-weight:400}
+  .btn.solid{background:var(--sepia);color:var(--hell);border-color:var(--sepia)}
+  .btn.solid:hover{background:transparent;color:var(--sepia)}
+  .btn.solid:hover span{color:var(--sepia)}
+  .soft{font-family:"IBM Plex Mono",monospace;font-weight:300;font-size:13px;opacity:.8;margin-top:12px}
+  .soft a{text-underline-offset:3px}
+
+  .arch{overflow:hidden;clip-path:url(#frame0)}
+  .methods .arch,.dg .arch,.end .arch{clip-path:url(#frame1)}
+  .turn .arch,.about .arch{clip-path:url(#frame2)}
+  .arch img{width:100%;height:100%;object-fit:cover}
+  figcaption{display:flex;justify-content:space-between;margin-top:10px}
+
+  /* Entwurf */
+  .draft{position:fixed;right:12px;bottom:12px;z-index:60;font-family:"IBM Plex Mono",monospace;font-size:11px;background:rgba(59,43,34,.88);color:var(--hell);padding:6px 10px;border-radius:6px}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:50;transition:background .3s}
+  .nav.on{background:rgba(230,221,205,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--sepia)}
+  .nav .in{display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);max-width:1240px;margin:0 auto}
+  .nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .nav .logo .wm{font-size:26px}
+  .nav .links{display:flex;gap:28px;align-items:center}
+  .nav .links a{text-decoration:none}
+  .nav .cta{border-bottom:1px solid var(--kupfer);padding-bottom:2px}
+  .lang{opacity:.7}
+
+  /* Hero */
+  .hero{background:#5d6150 url(assets/blur_wald.jpg) center/cover;color:#F0EEE3;margin-top:-62px;padding:120px 0 0;overflow:hidden}
+  .hero .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,3.4vw,52px);align-items:stretch}
+  .hero h1{font-size:clamp(40px,7vw,104px);line-height:.98}
+  .hero h1 b{font-weight:inherit}
+  @media (min-width:901px){.hero h1 b{display:block;white-space:nowrap}}
+  @media (max-width:900px){.hero h1 b+b:before{content:" "}}
+  .hero h1 span{display:block}
+  .hero h1 span:last-child{padding-left:.5em}
+  .tri{display:flex;justify-content:space-between;max-width:660px;margin-top:38px}
+  .hero .mono.big{font-size:clamp(16px,1.6vw,20px);margin-top:44px}
+  .hero p.lead{font-size:clamp(21px,2vw,25px);max-width:520px;margin-top:14px;line-height:1.45}
+  .hero .obj{font-family:"IBM Plex Mono",monospace;font-style:italic;font-weight:300;font-size:15px;max-width:520px;margin-top:16px;opacity:.85;line-height:1.55}
+  .hero .act{margin:34px 0 0}
+  .hero .ph{display:flex;flex-direction:column}
+  .hero .ph .arch{aspect-ratio:auto;flex:1;min-height:560px}
+  .hero .ph .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .hero .ph figcaption{color:#F0EEE3;opacity:.8;padding-bottom:18px}
+  .proof{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-top:1px solid rgba(240,238,227,.3);margin-top:56px;padding:26px 0 34px}
+  .proof blockquote{font-family:Newsreader,serif;font-style:italic;font-size:21px;max-width:640px;line-height:1.45}
+  .proof cite{display:block;font-style:normal;margin-top:8px}
+
+  /* Laufband */
+  .band{overflow:hidden;white-space:nowrap;padding:16px 0;border-bottom:1px solid rgba(59,43,34,.18)}
+  .band .t{display:inline-block;animation:run 150s linear infinite}
+  .band span{font-family:Italiana,serif;-webkit-text-stroke:.02em currentColor;font-size:30px;margin:0 18px}
+  .band i{font-size:18px;vertical-align:middle;opacity:.7}
+  @keyframes run{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.band .t{animation:none}}
+
+  /* Section head */
+  .sh{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:56px}
+  .sh .n{grid-column:1/3}
+  .sh .h{grid-column:3/11}
+  .sh h2{font-size:clamp(40px,5.4vw,78px)}
+  .sh p.intro{font-size:clamp(21px,1.9vw,24px);margin-top:20px;max-width:640px}
+  .sec{padding:clamp(80px,11vw,150px) 0}
+
+  /* Clarity */
+  .methods{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .methods .pic{grid-column:1/5}
+  .methods .pic .arch{aspect-ratio:3/4}
+  .methods .cols{grid-column:6/13;display:flex;flex-direction:column}
+  .m{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:26px 0;border-top:1px solid rgba(59,43,34,.2)}
+  .m:last-child{border-bottom:1px solid rgba(59,43,34,.2)}
+  .m h3{font-family:"Archivo Narrow",sans-serif;font-weight:500;font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+  .m i{font-size:34px;color:var(--kupfer)}
+  .contrast{margin-top:44px}
+  .contrast p{font-family:Italiana,serif;-webkit-text-stroke:.02em currentColor;font-size:clamp(28px,3vw,40px);line-height:1.15}
+  .contrast p.sm{font-family:"IBM Plex Mono",monospace;-webkit-text-stroke:0;font-style:italic;font-size:15px;margin-top:16px;line-height:1.5}
+
+  /* Relevance */
+  .rel .groups{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+  .grp{border-top:1px solid currentColor;padding-top:18px}
+  .grp .hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .grp i{font-size:28px}
+  .grp ul{list-style:none}
+  .grp li{padding:9px 0;border-bottom:1px solid rgba(240,220,200,.18);font-size:20px;line-height:1.4}
+  .cost{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:80px}
+  .cost .l{grid-column:1/5}
+  .cost ul{grid-column:5/13;list-style:none;columns:2;column-gap:36px}
+  .cost li{break-inside:avoid;padding:0 0 14px;font-size:20px}
+  .cost li::before{content:"·";margin-right:10px;color:var(--olivdruck)}
+  .turn{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center;margin-top:110px}
+  .turn .pic{grid-column:1/5}
+  .turn .pic .arch{aspect-ratio:3/4}
+  .turn .tx{grid-column:6/13}
+  .turn .root{font-family:"IBM Plex Mono",monospace;font-weight:300;font-size:14px;letter-spacing:.04em}
+  .turn h3{font-family:Italiana,serif;-webkit-text-stroke:.024em currentColor;font-weight:400;font-size:clamp(38px,4.6vw,66px);line-height:1.02;margin:14px 0 26px}
+  .turn p{max-width:560px;margin-bottom:14px}
+  .turn .act{margin-top:26px}
+
+  .fem{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+  .fem .a{grid-column:1/7}
+  .fem .a p.big{font-family:Italiana,serif;-webkit-text-stroke:.022em currentColor;font-size:clamp(30px,3.4vw,46px);line-height:1.12}
+  .fem .b{grid-column:8/13}
+  .fem blockquote{font-style:italic;font-size:22px;line-height:1.45}
+  .fem cite{display:block;font-style:normal;margin-top:10px}
+  .fem .not{margin-top:40px;padding-top:20px;border-top:1px solid rgba(79,83,59,.35)}
+
+  /* Value */
+  .va{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(59,43,34,.25)}
+  .va > div{padding:20px 0;border-bottom:1px solid rgba(59,43,34,.3);font-size:21px;font-weight:400;color:#2A211C}
+  .va .v{color:#5E4A3E;padding-right:24px}
+  .va .v::after{content:" →";color:var(--kupfer)}
+  .va .h{padding-left:24px;border-left:1px solid rgba(59,43,34,.25)}
+  .va .lh{font-family:"Archivo Narrow",sans-serif;font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:1}
+  .va .lh::after{content:""}
+  .above{font-family:Italiana,serif;-webkit-text-stroke:.024em currentColor;font-size:clamp(32px,3.8vw,54px);line-height:1.1;margin:70px 0 0;max-width:900px}
+  .easy{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:70px}
+  .easy div{border-top:1px solid rgba(59,43,34,.25);padding-top:16px;font-size:19px;line-height:1.45}
+  .easy i{font-size:28px;color:var(--kupfer);display:block;margin-bottom:12px}
+
+  /* Differenzierung */
+  .diff{background:#4b4335 url(assets/blur_lehm.jpg) center/cover;color:#F1E4D6}
+  .dg{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+  .dg .pic{grid-column:1/5;position:sticky;top:100px}
+  .dg .pic .arch{aspect-ratio:3/4}
+  .dg .pts{grid-column:6/13}
+  .pt{padding:30px 0;border-top:1px solid rgba(241,228,214,.3);display:grid;grid-template-columns:52px 1fr;gap:18px}
+  .pt i{font-size:30px;opacity:.9}
+  .pt h3{font-family:Italiana,serif;-webkit-text-stroke:.022em currentColor;font-weight:400;font-size:clamp(28px,2.8vw,38px);line-height:1.1;margin-bottom:10px}
+  .pt p{font-size:20px;max-width:560px}
+  .pt.me{border-top:1px solid rgba(241,228,214,.6)}
+
+  /* Ablauf */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(79,83,59,.4)}
+  .st{padding:30px 28px 34px 0;border-bottom:1px solid rgba(79,83,59,.4)}
+  .st:nth-child(3n+2),.st:nth-child(3n+3){padding-left:28px;border-left:1px solid rgba(79,83,59,.4)}
+  .st .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+  .st i{font-size:30px}
+  .st h3{font-family:"Archivo Narrow",sans-serif;font-weight:500;font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+  .st p{font-size:19.5px;line-height:1.5}
+
+  /* Preise */
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tier{padding:clamp(28px,4vw,48px);box-shadow:0 20px 50px rgba(59,43,34,.18);display:flex;flex-direction:column}
+  .tier .star{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;margin-bottom:14px;opacity:.85}
+  .tier h3{font-family:Italiana,serif;-webkit-text-stroke:.024em currentColor;font-weight:400;font-size:clamp(40px,4.4vw,60px);line-height:1}
+  .tier .meta{margin:12px 0 22px}
+  .tier p.out{font-size:21px;line-height:1.45;flex:1}
+  .tier .price{font-family:Newsreader,serif;font-weight:300;font-size:46px;margin-top:30px;line-height:1;letter-spacing:-.01em}
+  .tier .rate{font-family:"IBM Plex Mono",monospace;font-size:13px;margin:8px 0 26px;opacity:.85}
+  .incl{margin-top:44px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .incl .l{grid-column:1/4}
+  .incl p{grid-column:4/13;font-size:20px}
+  .incl .g{font-family:"IBM Plex Mono",monospace;font-style:italic;font-size:14px;margin-top:14px;display:block}
+  .try{margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .try > div{padding:clamp(24px,2.6vw,34px);box-shadow:0 14px 36px rgba(59,43,34,.14);display:flex;flex-direction:column;gap:6px}
+  .try > div > i{font-size:30px;color:var(--kupfer);margin-bottom:10px}
+  .try .go{margin-top:auto;padding-top:22px;font-family:"Archivo Narrow",sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:inherit}
+  .try .go:hover{color:var(--kupfer)}
+  .try-h{font-family:Italiana,serif;-webkit-text-stroke:.022em currentColor;font-size:clamp(32px,3.2vw,46px);line-height:1.1;margin-top:80px}
+  .try h4{font-family:"Archivo Narrow",sans-serif;font-weight:500;font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+  .try p{font-size:19px}
+
+  /* Über mich */
+  .about .g{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+  .about .pic{grid-column:1/6}
+  .about .pic .arch{aspect-ratio:3/4}
+  .about .tx{grid-column:7/13}
+  .about h2{font-size:clamp(48px,6vw,86px);margin-bottom:30px}
+  .about p{margin-bottom:16px}
+  .about .no{font-family:Italiana,serif;-webkit-text-stroke:.022em currentColor;font-size:clamp(26px,2.6vw,34px);line-height:1.2;margin:34px 0}
+  .cred{list-style:none;margin-top:10px;border-top:1px solid rgba(211,217,184,.35)}
+  .cred li{padding:12px 0;border-bottom:1px solid rgba(211,217,184,.35);font-family:"IBM Plex Mono",monospace;font-weight:300;font-size:14px;display:flex;gap:14px;align-items:center}
+  .cred i{font-size:20px}
+
+  /* FAQ */
+  .faq{max-width:900px}
+  details{border-top:1px solid rgba(59,43,34,.25)}
+  details:last-child{border-bottom:1px solid rgba(59,43,34,.25)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-size:clamp(20px,2vw,24px)}
+  summary::-webkit-details-marker{display:none}
+  summary i{font-size:20px;transition:transform .25s;flex:none}
+  details[open] summary i{transform:rotate(45deg)}
+  details p{padding:0 0 24px;max-width:720px;font-size:20px}
+
+  /* Schluss */
+  .end{background:#6b6655 url(assets/blur_licht.jpg) center/cover;color:#F3EFE6;text-align:center}
+  .end .g{display:grid;grid-template-columns:1fr minmax(0,420px) 1fr;gap:24px;align-items:center}
+  .end .arch{aspect-ratio:3/4;max-width:300px;margin:0 auto}
+  .end h2{font-size:clamp(44px,5.6vw,84px)}
+  .end p.sub{font-family:"IBM Plex Mono",monospace;font-style:italic;font-size:15px;margin:22px auto 34px;max-width:420px}
+  .guide{margin-top:60px;padding-top:34px;border-top:1px solid rgba(243,239,230,.35)}
+  .guide form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .guide input{font-family:"IBM Plex Mono",monospace;font-size:14px;padding:14px 18px;border-radius:999px;border:1px solid rgba(243,239,230,.6);background:rgba(243,239,230,.1);color:#F3EFE6;min-width:260px}
+  .guide input::placeholder{color:rgba(243,239,230,.7)}
+  .guide button{font-family:"Archivo Narrow",sans-serif;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:13px;padding:14px 24px;border-radius:999px;border:0;background:#F3EFE6;color:var(--sepia);cursor:pointer}
+
+  footer{padding:60px 0 40px}
+  footer .g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;align-items:end}
+  footer .wm{font-size:clamp(46px,7vw,96px)}
+  footer .small{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7}
+  footer .disc{grid-column:1/-1;margin-top:40px;padding-top:16px;border-top:1px solid rgba(211,217,184,.3);font-family:"IBM Plex Mono",monospace;font-size:11.5px;opacity:.75}
+
+  /* Reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+
+  /* Zwischenüberschriften: groß, damit man die Seite überfliegen kann */
+  .grp .hd p.lab,.cost .l p.lab,.m h3,.st h3,.try h4{font-family:Italiana,serif;-webkit-text-stroke:.022em currentColor;font-weight:400;text-transform:none;letter-spacing:0;font-size:clamp(28px,2.6vw,38px);line-height:1.1}
+  .grp .hd{gap:14px;margin-bottom:20px}
+  .grp i{font-size:36px}
+  .cost .l p.lab{font-size:clamp(32px,3.2vw,46px);max-width:320px}
+  .m h3{margin-bottom:10px}
+  .st h3{margin-bottom:12px}
+  .try h4{margin-bottom:8px}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  @media (max-width:900px){
+    body{font-size:19.5px}
+    .nav .links a:not(.cta):not(.lang){display:none}
+    .hero{padding-top:96px}
+    .hero .g{grid-template-columns:1fr}
+    .hero .ph{order:-1;max-width:340px}
+    .hero .ph .arch{min-height:0;aspect-ratio:3/4.1}
+    .hero h1 span:last-child{padding-left:.5em}
+    .proof{grid-template-columns:1fr}
+    .sh{grid-template-columns:1fr;margin-bottom:40px}
+    .sh .n,.sh .h{grid-column:1}
+    .methods,.turn,.fem,.cost,.dg,.about .g,.incl{grid-template-columns:1fr}
+    .methods > *,.turn > *,.fem > *,.cost > *,.dg > *,.about .g > *,.incl > *{grid-column:1 !important}
+    .methods .pic,.turn .pic,.about .pic{max-width:340px}
+    .dg .pic{position:static;max-width:300px}
+    .rel .groups{grid-template-columns:1fr}
+    .cost ul{columns:1}
+    .va{grid-template-columns:1fr 1fr}
+    .va > div{font-size:18px}
+    .easy{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .st,.st:nth-child(3n+2),.st:nth-child(3n+3){padding:26px 0;border-left:0}
+    .tiers,.try{grid-template-columns:1fr}
+    .end .g{grid-template-columns:1fr}
+    .end .side{display:none}
+    footer .g{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="frame0" clipPathUnits="objectBoundingBox"><path d="M1.0008,0.5000C1.0005,0.5474 0.9891,0.5998 0.9795,0.6400C0.9698,0.6802 0.9568,0.7095 0.9432,0.7411C0.9295,0.7726 0.9165,0.8031 0.8975,0.8292C0.8785,0.8553 0.8549,0.8777 0.8294,0.8977C0.8038,0.9177 0.7759,0.9354 0.7445,0.9494C0.7130,0.9634 0.6814,0.9761 0.6407,0.9818C0.5999,0.9876 0.5465,0.9854 0.5000,0.9840C0.4535,0.9826 0.4019,0.9802 0.3618,0.9733C0.3217,0.9665 0.2909,0.9555 0.2592,0.9428C0.2274,0.9301 0.1971,0.9162 0.1711,0.8971C0.1452,0.8781 0.1235,0.8538 0.1034,0.8284C0.0833,0.8030 0.0650,0.7757 0.0505,0.7445C0.0360,0.7133 0.0245,0.6819 0.0165,0.6412C0.0084,0.6004 0.0019,0.5476 0.0023,0.5000C0.0028,0.4524 0.0098,0.3976 0.0191,0.3555C0.0285,0.3134 0.0413,0.2790 0.0586,0.2473C0.0758,0.2155 0.0997,0.1893 0.1227,0.1650C0.1458,0.1407 0.1701,0.1188 0.1969,0.1015C0.2236,0.0841 0.2530,0.0720 0.2831,0.0610C0.3132,0.0500 0.3415,0.0416 0.3777,0.0356C0.4138,0.0295 0.4588,0.0261 0.5000,0.0245C0.5412,0.0229 0.5883,0.0207 0.6249,0.0259C0.6615,0.0311 0.6898,0.0431 0.7195,0.0556C0.7493,0.0682 0.7770,0.0831 0.8032,0.1014C0.8294,0.1197 0.8544,0.1407 0.8767,0.1655C0.8990,0.1902 0.9196,0.2182 0.9370,0.2498C0.9544,0.2815 0.9706,0.3137 0.9813,0.3553C0.9919,0.3970 1.0011,0.4526 1.0008,0.5000Z"/></clipPath><clipPath id="frame1" clipPathUnits="objectBoundingBox"><path d="M0.9887,0.5000C0.9897,0.5467 0.9842,0.5991 0.9763,0.6391C0.9684,0.6791 0.9555,0.7092 0.9412,0.7400C0.9269,0.7707 0.9103,0.7984 0.8905,0.8234C0.8708,0.8484 0.8477,0.8699 0.8228,0.8898C0.7979,0.9097 0.7716,0.9285 0.7410,0.9430C0.7104,0.9575 0.6794,0.9682 0.6392,0.9769C0.5991,0.9856 0.5468,0.9939 0.5000,0.9952C0.4532,0.9965 0.3997,0.9915 0.3585,0.9846C0.3174,0.9777 0.2847,0.9681 0.2531,0.9539C0.2215,0.9398 0.1941,0.9205 0.1690,0.8997C0.1440,0.8789 0.1236,0.8542 0.1027,0.8290C0.0818,0.8037 0.0592,0.7792 0.0436,0.7482C0.0281,0.7173 0.0164,0.6846 0.0096,0.6432C0.0027,0.6018 -0.0012,0.5473 0.0025,0.5000C0.0063,0.4527 0.0195,0.3996 0.0320,0.3593C0.0445,0.3190 0.0606,0.2890 0.0775,0.2581C0.0945,0.2273 0.1131,0.2000 0.1335,0.1745C0.1538,0.1490 0.1747,0.1241 0.1996,0.1051C0.2245,0.0861 0.2532,0.0724 0.2828,0.0604C0.3124,0.0485 0.3409,0.0395 0.3771,0.0333C0.4133,0.0271 0.4588,0.0240 0.5000,0.0231C0.5412,0.0221 0.5869,0.0240 0.6244,0.0276C0.6619,0.0313 0.6934,0.0348 0.7248,0.0449C0.7563,0.0551 0.7862,0.0697 0.8131,0.0883C0.8401,0.1069 0.8662,0.1296 0.8868,0.1565C0.9074,0.1834 0.9230,0.2162 0.9369,0.2499C0.9509,0.2836 0.9618,0.3169 0.9704,0.3586C0.9791,0.4003 0.9877,0.4533 0.9887,0.5000Z"/></clipPath><clipPath id="frame2" clipPathUnits="objectBoundingBox"><path d="M0.9737,0.5000C0.9764,0.5457 0.9761,0.5974 0.9706,0.6374C0.9652,0.6774 0.9539,0.7085 0.9411,0.7399C0.9283,0.7714 0.9124,0.7998 0.8939,0.8262C0.8754,0.8526 0.8548,0.8778 0.8299,0.8984C0.8051,0.9191 0.7760,0.9347 0.7449,0.9502C0.7138,0.9658 0.6843,0.9828 0.6435,0.9916C0.6027,1.0003 0.5476,1.0035 0.5000,1.0026C0.4524,1.0017 0.3991,0.9945 0.3580,0.9862C0.3169,0.9780 0.2846,0.9681 0.2535,0.9532C0.2223,0.9384 0.1960,0.9180 0.1712,0.8970C0.1464,0.8760 0.1254,0.8524 0.1048,0.8273C0.0842,0.8021 0.0624,0.7771 0.0476,0.7461C0.0327,0.7151 0.0221,0.6824 0.0157,0.6414C0.0093,0.6004 0.0051,0.5467 0.0090,0.5000C0.0129,0.4533 0.0273,0.4016 0.0389,0.3614C0.0505,0.3212 0.0625,0.2896 0.0786,0.2588C0.0948,0.2280 0.1160,0.2027 0.1358,0.1766C0.1556,0.1505 0.1736,0.1229 0.1974,0.1022C0.2212,0.0814 0.2493,0.0654 0.2788,0.0522C0.3083,0.0390 0.3375,0.0305 0.3744,0.0231C0.4113,0.0157 0.4577,0.0095 0.5000,0.0078C0.5423,0.0062 0.5900,0.0085 0.6282,0.0132C0.6664,0.0179 0.6981,0.0239 0.7292,0.0361C0.7603,0.0483 0.7895,0.0653 0.8145,0.0865C0.8396,0.1076 0.8614,0.1344 0.8795,0.1630C0.8976,0.1915 0.9104,0.2245 0.9229,0.2579C0.9355,0.2913 0.9463,0.3230 0.9548,0.3633C0.9632,0.4037 0.9711,0.4543 0.9737,0.5000Z"/></clipPath></defs></svg>
+
+<div class="draft">Entwurf · Preise und Details noch nicht final</div>
+
+<nav class="nav" id="nav"><div class="in">
+  <a class="logo" href="#top"><span class="wm">infinite weys</span></a>
+  <div class="links lab">
+    <a href="#arbeit">Arbeit</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="#ueber">Über mich</a>
+    <span class="lang">DE | EN</span>
+    <a class="cta" href="#kennenlernen">Kennenlernen</a>
+  </div>
+</div></nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <h1 class="disp"><span><b>Rooted in</b><b>your body.</b></span><span><b>Aligned with</b><b>your future.</b></span></h1>
+        <div class="tri lab"><span>Astrologie</span><span>Embodiment</span><span>Rituale</span></div>
+        <p class="mono big">(modern rituals for the embodied soul)</p>
+        <p class="lead">Ich begleite Frauen dabei, sich im eigenen Körper sicher zu fühlen und klar zu spüren, was sie wollen.</p>
+        <p class="obj">Keine Vorhersagen, keine Dogmen. Ich kann nie besser wissen als du, was du brauchst. Deine Wahrheit steht an erster Stelle.</p>
+        <div class="act"><a class="btn" href="#kennenlernen"><i class="d"></i><span>Kostenloses Kennenlerngespräch</span></a><p class="soft">20 Minuten · online · unverbindlich</p></div>
+      </div>
+      <figure class="ph">
+        <div class="arch"><img src="assets/DSCF2373.jpg" alt="Larissa Weyres mit geschlossenen Augen, die Hand auf dem Kopf"></div>
+        <figcaption class="lab"><span>Larissa Weyres</span><span>Berlin</span></figcaption>
+      </figure>
+    </div>
+    <div class="proof">
+      <blockquote>„Ich fühle mich sicher, gehalten und leicht. Ihre Wärme bringt mich immer dazu, mich selber erden zu können und mehr in mir anzukommen."<cite class="lab">Sarah · Frauenkreis</cite></blockquote>
+      <p class="lab" style="opacity:.85">Astrologin · Frauenkreisleiterin · 3 Jahre Begleitung</p>
+    </div>
+  </div>
+</section>
+
+<div class="band tex-paper" aria-hidden="true"><div class="t">
+  <span>Körper</span><i class="ph-light ph-spiral"></i><span>Sterne</span><i class="ph-light ph-moon-stars"></i><span>Ritual</span><i class="ph-light ph-flower-lotus"></i><span>Atem</span><i class="ph-light ph-wind"></i><span>Zyklen</span><i class="ph-light ph-moon"></i><span>Wahrheit</span><i class="ph-light ph-eye"></i><span>Erdung</span><i class="ph-light ph-plant"></i>
+  <span>Körper</span><i class="ph-light ph-spiral"></i><span>Sterne</span><i class="ph-light ph-moon-stars"></i><span>Ritual</span><i class="ph-light ph-flower-lotus"></i><span>Atem</span><i class="ph-light ph-wind"></i><span>Zyklen</span><i class="ph-light ph-moon"></i><span>Wahrheit</span><i class="ph-light ph-eye"></i><span>Erdung</span><i class="ph-light ph-plant"></i>
+  <span>Körper</span><i class="ph-light ph-spiral"></i><span>Sterne</span><i class="ph-light ph-moon-stars"></i><span>Ritual</span><i class="ph-light ph-flower-lotus"></i><span>Atem</span><i class="ph-light ph-wind"></i><span>Zyklen</span><i class="ph-light ph-moon"></i><span>Wahrheit</span><i class="ph-light ph-eye"></i><span>Erdung</span><i class="ph-light ph-plant"></i>
+  <span>Körper</span><i class="ph-light ph-spiral"></i><span>Sterne</span><i class="ph-light ph-moon-stars"></i><span>Ritual</span><i class="ph-light ph-flower-lotus"></i><span>Atem</span><i class="ph-light ph-wind"></i><span>Zyklen</span><i class="ph-light ph-moon"></i><span>Wahrheit</span><i class="ph-light ph-eye"></i><span>Erdung</span><i class="ph-light ph-plant"></i>
+  <span>Körper</span><i class="ph-light ph-spiral"></i><span>Sterne</span><i class="ph-light ph-moon-stars"></i><span>Ritual</span><i class="ph-light ph-flower-lotus"></i><span>Atem</span><i class="ph-light ph-wind"></i><span>Zyklen</span><i class="ph-light ph-moon"></i><span>Wahrheit</span><i class="ph-light ph-eye"></i><span>Erdung</span><i class="ph-light ph-plant"></i>
+  <span>Körper</span><i class="ph-light ph-spiral"></i><span>Sterne</span><i class="ph-light ph-moon-stars"></i><span>Ritual</span><i class="ph-light ph-flower-lotus"></i><span>Atem</span><i class="ph-light ph-wind"></i><span>Zyklen</span><i class="ph-light ph-moon"></i><span>Wahrheit</span><i class="ph-light ph-eye"></i><span>Erdung</span><i class="ph-light ph-plant"></i>
+  <span>Körper</span><i class="ph-light ph-spiral"></i><span>Sterne</span><i class="ph-light ph-moon-stars"></i><span>Ritual</span><i class="ph-light ph-flower-lotus"></i><span>Atem</span><i class="ph-light ph-wind"></i><span>Zyklen</span><i class="ph-light ph-moon"></i><span>Wahrheit</span><i class="ph-light ph-eye"></i><span>Erdung</span><i class="ph-light ph-plant"></i>
+  <span>Körper</span><i class="ph-light ph-spiral"></i><span>Sterne</span><i class="ph-light ph-moon-stars"></i><span>Ritual</span><i class="ph-light ph-flower-lotus"></i><span>Atem</span><i class="ph-light ph-wind"></i><span>Zyklen</span><i class="ph-light ph-moon"></i><span>Wahrheit</span><i class="ph-light ph-eye"></i><span>Erdung</span><i class="ph-light ph-plant"></i>
+</div></div>
+
+<!-- CLARITY -->
+<section class="sec" id="arbeit">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="n num">(01)</p>
+      <div class="h"><p class="lab">Was ich mache</p><h2 class="disp" style="margin-top:14px">Zurück zu dir selbst.</h2>
+      <p class="intro">Ich begleite Frauen zurück zu sich selbst und zur Liebe zu sich selbst. In 1:1 Sessions, im Frauenkreis und im Moon Circle, online und in Berlin.</p></div>
+    </div>
+    <div class="methods">
+      <figure class="pic rv"><div class="arch"><img src="assets/DSCF2496.jpg" alt="Larissa mit den Händen auf dem Bauch"></div><figcaption class="lab"><span>Embodiment</span><span>i.</span></figcaption></figure>
+      <div class="cols rv">
+        <div class="m"><i class="ph-light ph-moon-stars"></i><div><h3>Dein Horoskop</h3><p>Dein Aszendent, deine Mondknoten, Venus, Mond und Lilith zeigen, welche Themen und Muster du mitbringst.</p></div></div>
+        <div class="m"><i class="ph-light ph-person-simple-tai-chi"></i><div><h3>Dein Körper</h3><p>Über Atem, Meditation und Körperübungen spürst du, was davon für dich stimmt und was nicht.</p></div></div>
+        <div class="m"><i class="ph-light ph-fire"></i><div><h3>Rituale und Tools</h3><p>Kleine Praktiken für deinen Alltag, damit bleibt, was du in den Sessions erlebst.</p></div></div>
+        <div class="contrast"><p>Ein Astro-Reading erklärt dir dein Chart. Hier spürst du es auch im Körper.</p><p class="sm">Ich sage dir nicht, wer du bist. Ich gebe dir den Raum, es selbst herauszufinden.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELEVANCE -->
+<section class="sec rel tex-lehm">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="n num">(02)</p>
+      <div class="h"><p class="lab">Ist das für dich?</p><h2 class="disp" style="margin-top:14px">Vielleicht erkennst du dich hier.</h2></div>
+    </div>
+    <div class="groups rv">
+      <div class="grp"><div class="hd"><i class="ph-light ph-hand-palm"></i><p class="lab">Bedürfnisse und Grenzen</p></div><ul>
+        <li>Du weißt oft nicht, was du brauchst, und noch weniger, wie du es sagst.</li>
+        <li>Grenzen ziehen fällt dir schwer.</li>
+        <li>Du fühlst dich schuldig, weil du deinen Partner nicht glücklich machen kannst.</li></ul></div>
+      <div class="grp"><div class="hd"><i class="ph-light ph-heartbeat"></i><p class="lab">Körper</p></div><ul>
+        <li>Du weißt nicht, wie du wirklich entspannst. Da ist Enge und Schwere in der Brust.</li>
+        <li>Du hast das Gefühl, körperlich funktionieren zu müssen.</li>
+        <li>Für deinen eigenen Genuss ist kaum Platz.</li></ul></div>
+      <div class="grp"><div class="hd"><i class="ph-light ph-spiral"></i><p class="lab">Kopf</p></div><ul>
+        <li>Du analysierst alles und kommst aus dem Kopf nicht raus.</li>
+        <li>Du sehnst dich nach Sinn und verlierst dich in Weltschmerz und Zukunftsangst.</li></ul></div>
+    </div>
+    <div class="cost rv">
+      <div class="l"><p class="lab">Und es kostet dich etwas</p></div>
+      <ul>
+        <li>Du weißt nicht mehr, was du dir selbst geben kannst. Den anderen passt es.</li>
+        <li>Du verlierst den Bezug zu deiner eigenen Wahrheit.</li>
+        <li>Dein Körper fühlt sich taub an. Manchmal bist du gar nicht richtig da.</li>
+        <li>Deine Lust ist verschwunden.</li>
+        <li>Deine Beziehungen drehen sich im Kreis.</li>
+      </ul>
+    </div>
+    <div class="turn">
+      <figure class="pic rv"><div class="arch"><img src="assets/DSCF2583.jpg" alt="Larissa hält sich selbst mit verschränkten Armen"></div></figure>
+      <div class="tx rv">
+        <p class="root">All das hat eine gemeinsame Wurzel:</p>
+        <h3>Du gibst anderen, was du dir selbst nicht gibst.</h3>
+        <p>Hier beginnt meine Arbeit. Bei der Liebe zu dir selbst, nicht als Gedanke, sondern als etwas, das du im Körper spürst.</p>
+        <p>Das ist kein Fehler an dir. Viele von uns haben gelernt, die eigenen Bedürfnisse hinten anzustellen. Du darfst das wieder verlernen.</p>
+        <div class="act"><a class="btn" href="#kennenlernen"><i class="d"></i><span>Kostenloses Kennenlerngespräch</span></a><p class="soft">Noch nicht so weit? <a href="#guide">Hol dir den Self Love Guide.</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tex-salbei">
+  <div class="wrap fem">
+    <div class="a rv"><p class="lab" style="margin-bottom:20px">Weiblichkeit</p><p class="big">Weiblichkeit heißt hier keine Rolle. Es heißt: deine Wahrheit fühlen, ihr vertrauen und sie aussprechen. Dich wohl fühlen in deinem Körper. Deine Bedürfnisse kennen.</p></div>
+    <div class="b rv">
+      <i class="ph-light ph-quotes" style="font-size:34px"></i>
+      <blockquote style="margin-top:10px">„Insgesamt hat es mich gestärkt, meinen Körper und Geist als Frau besser kennenzulernen und verstehen zu können. Das Gefühl nach jedem einzelnen Circle war unbeschreiblich."<cite class="lab">Luisa R. · Frauenkreis</cite></blockquote>
+      <div class="not"><p class="lab" style="margin-bottom:8px">Für wen es nicht ist</p><p class="monoi" style="font-size:14.5px;line-height:1.55">Wenn du jemanden suchst, der dir sagt, was du tun sollst. Hier bleibst du die Expertin für dein Leben.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="n num">(03)</p>
+      <div class="h"><p class="lab">Was sich verändert</p><h2 class="disp" style="margin-top:14px">Vorher. Nachher.</h2></div>
+    </div>
+    <div class="va rv">
+      <div class="v lh">Vorher</div><div class="h lh">Nachher</div>
+      <div class="v">Du weißt nicht, was du brauchst.</div><div class="h">Du kennst deine Bedürfnisse und sprichst sie aus.</div>
+      <div class="v">Grenzen ziehen fällt dir schwer.</div><div class="h">Du sagst nein, ohne dich schuldig zu fühlen.</div>
+      <div class="v">Enge und Schwere in der Brust.</div><div class="h">Du weißt, wie du zur Ruhe kommst.</div>
+      <div class="v">Du musst körperlich funktionieren.</div><div class="h">Du fühlst dich wohl und lebendig in deinem Körper.</div>
+      <div class="v">Kaum Platz für Genuss.</div><div class="h">Genuss und Lust bekommen wieder Raum.</div>
+      <div class="v">Weltschmerz und Zukunftsangst.</div><div class="h">Du spürst, wohin dein Herz will.</div>
+    </div>
+    <p class="above rv">Und vor allem: Du gibst dir selbst, was du sonst anderen gibst.</p>
+    <div class="easy rv">
+      <div><i class="ph-light ph-translate"></i>Du brauchst kein Vorwissen in Astrologie. Ich übersetze dein Chart in deine Sprache.</div>
+      <div><i class="ph-light ph-notebook"></i>Nach jeder Session bekommst du eine Zusammenfassung, Tools und Reflexionsfragen.</div>
+      <div><i class="ph-light ph-house-line"></i>90 Minuten alle zwei Wochen, von zuhause aus.</div>
+      <div><i class="ph-light ph-plant"></i>Am Ende hast du dein eigenes Toolkit und dein Chart. Das bleibt.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENZIERUNG -->
+<section class="sec diff">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="n num">(04)</p>
+      <div class="h"><p class="lab">Was meine Arbeit anders macht</p></div>
+    </div>
+    <div class="dg">
+      <figure class="pic rv"><div class="arch"><img src="assets/DSCF2250.jpg" alt="Larissa sitzt und schaut direkt in die Kamera"></div><figcaption class="lab"><span>Auf Augenhöhe</span><span>ii.</span></figcaption></figure>
+      <div class="pts">
+        <div class="pt rv"><i class="ph-light ph-eye"></i><div><h3>Tief, aber auf Augenhöhe</h3><p>Ich spiele keine Guru-Rolle und kenne nicht den einen Weg für dich. Ich gehe mit dir in die Tiefe und bleibe dabei neben dir, nicht über dir. Du wirst stärker, nicht abhängig.</p></div></div>
+        <div class="pt rv"><i class="ph-light ph-spiral"></i><div><h3>Auf Seelenebene</h3><p>Astrologie ist für mich eine Abkürzung zu deinen Mustern. Ich sehe darin, was deine Seele bewegt. Genau dort arbeiten wir.</p></div></div>
+        <div class="pt rv"><i class="ph-light ph-flower-lotus"></i><div><h3>Im Körper spürbar</h3><p>Wir öffnen einen Raum, rufen die Himmelsrichtungen und Elemente, atmen und öffnen die Stimme. Viele Frauen spüren ihren Körper danach ganz neu, bis in den Schoßraum.</p></div></div>
+        <div class="pt me rv"><i class="ph-light ph-path"></i><div><h3>Ich mache diese Arbeit selbst.</h3><p>Seit fünf Jahren bin ich auf einer intensiven Reise zu mir selbst. Meine ganze Kraft steckt in meiner Seelenevolution. Ich habe selbst erlebt, was ich mit dir mache, und ich lerne jeden Tag weiter. Was ich finde, teile ich mit anderen Frauen. Das treibt mich an.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABLAUF -->
+<section class="sec tex-salbei" id="ablauf">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="n num">(05)</p>
+      <div class="h"><p class="lab">So läuft es ab</p><h2 class="disp" style="margin-top:14px">Sechs Schritte.</h2></div>
+    </div>
+    <div class="steps rv">
+      <div class="st"><div class="top"><span class="num">01</span><i class="ph-light ph-chats-circle"></i></div><h3>Kennenlernen</h3><p>20 Minuten, kostenlos. Wir schauen, ob es passt. Du musst nichts vorbereiten und gehst keine Verpflichtung ein.</p></div>
+      <div class="st"><div class="top"><span class="num">02</span><i class="ph-light ph-moon-stars"></i></div><h3>Dein Chart</h3><p>Ich lese dein Geburtshoroskop: Aszendent, Mondknoten, Venus, Mond, Lilith. So sehen wir von Anfang an, welche Muster du mitbringst.</p></div>
+      <div class="st"><div class="top"><span class="num">03</span><i class="ph-light ph-flower-lotus"></i></div><h3>Die Sessions</h3><p>Alle zwei Wochen 90 Minuten, online. Wir öffnen einen Raum, erden uns, arbeiten mit Körper, Atem und deinem Chart. Du bist dabei in deinem eigenen sicheren Raum, zuhause. Persönlich in Berlin ist gegen Aufpreis möglich.</p></div>
+      <div class="st"><div class="top"><span class="num">04</span><i class="ph-light ph-notebook"></i></div><h3>Nach jeder Session</h3><p>Eine Zusammenfassung, Tools und Reflexionsfragen. Damit nichts verloren geht, was du erkannt hast.</p></div>
+      <div class="st"><div class="top"><span class="num">05</span><i class="ph-light ph-hand-heart"></i></div><h3>Zwischen den Sessions</h3><p>Ein kleines Ritual für deinen Alltag und Begleitung per Chat. Du bist in der Zeit dazwischen nicht allein.</p></div>
+      <div class="st"><div class="top"><span class="num">06</span><i class="ph-light ph-plant"></i></div><h3>Am Ende</h3><p>Dein persönliches Toolkit und dein Chart. Das bleibt, auch wenn die Begleitung endet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREISE -->
+<section class="sec" id="preise">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="n num">(06)</p>
+      <div class="h"><p class="lab">The Art of Feminine Embodiment · 1:1 Begleitung</p><h2 class="disp" style="margin-top:14px">Wähle deinen Weg.</h2></div>
+    </div>
+    <div class="tiers">
+      <div class="tier tex-paper rv">
+        <p class="star">( 3 Monate · 6 Sessions )</p>
+        <h3>Rooted</h3>
+        <p class="lab meta">Sicherheit · Selbstliebe · Wahrheit</p>
+        <p class="out">In drei Monaten findest du Sicherheit in deinem Körper, lernst dich selbst zu lieben und deiner Wahrheit zu vertrauen.</p>
+        <p class="price">588 €</p><p class="rate">oder 3 × 196 €</p>
+        <a class="btn" href="#kennenlernen"><i class="d"></i><span>Kennenlernen buchen</span></a>
+      </div>
+      <div class="tier tex-oliv rv">
+        <p class="star">★ der ganze Weg · ( 6 Monate · 12 Sessions )</p>
+        <h3>Rooted &amp; Aligned</h3>
+        <p class="lab meta">Herzensweg · Bestimmung · Pluto</p>
+        <p class="out">Alles aus Rooted, dazu: dein Herzensweg und deine Bestimmung, Pluto (was deine Seele in diesem Leben lernen und auflösen möchte), Moon Circle online inklusive.</p>
+        <p class="price">1.111 €</p><p class="rate">oder 6 × 186 €</p>
+        <a class="btn" href="#kennenlernen"><i class="d"></i><span>Kennenlernen buchen</span></a>
+      </div>
+    </div>
+    <div class="incl rv">
+      <p class="l lab">In beiden enthalten</p>
+      <p>Dein individuelles Chart-Reading (Aszendent, Mondknoten), nach jeder Session Zusammenfassung, Tools und Reflexionsfragen, Ritual und Chat zwischen den Sessions, am Ende dein Toolkit und dein Chart.
+      <span class="g">Passt es nach der ersten Session nicht, zahlst du nur diese eine. Solidarplätze auf Anfrage.</span></p>
+    </div>
+    <p class="try-h rv">Erst einmal reinspüren?</p>
+    <div class="try rv" style="margin-top:28px">
+      <div class="tex-paper"><i class="ph-light ph-hand-heart"></i><h4>Einzelsession</h4><p>90 Min. · 88–111 €, nach deinen Möglichkeiten</p><a class="go" href="#kennenlernen">Anfragen →</a></div>
+      <div class="tex-paper"><i class="ph-light ph-circles-three"></i><h4>Frauenkreis</h4><p>Jeden 2. Montag im Monat</p><a class="go" href="#kennenlernen">Anfragen →</a></div>
+      <div class="tex-paper"><i class="ph-light ph-moon"></i><h4>Moon Circle</h4><p>Online</p><a class="go" href="#kennenlernen">Anfragen →</a></div>
+    </div>
+    <p class="rv" style="margin-top:44px;max-width:720px"><span class="monoi" style="font-size:15px">„When I leave her ceremony I feel nurtured, calm and in touch with my higher self. Lari really knows how to create a safe space." Kyra, Zeremonie</span></p>
+  </div>
+</section>
+
+<!-- ÜBER MICH -->
+<section class="sec about tex-oliv" id="ueber">
+  <div class="wrap g">
+    <figure class="pic rv"><div class="arch"><img src="assets/DSCF2473.jpg" alt="Porträt von Larissa Weyres, lächelnd"></div><figcaption class="lab"><span>Larissa Weyres</span><span>iii.</span></figcaption></figure>
+    <div class="tx rv">
+      <p class="num" style="margin-bottom:12px">(07)</p>
+      <h2 class="disp">Ich bin Larissa.</h2>
+      <p>Lange wusste ich nicht, was meine Werte sind. In Beziehungen habe ich mich angepasst und dachte, ich muss mir Liebe verdienen. Ich habe mich nicht getraut zu tanzen, zu singen, mich in meinem Körper wohlzufühlen.</p>
+      <p>Vor fünf Jahren habe ich angefangen, das zu ändern. Die Astrologie wurde dabei meine Abkürzung: Sie hat mir meine Muster gezeigt, bevor ich sie selbst sehen konnte. Mein Körper hat mir gezeigt, was davon stimmt. Ich hatte Lehrer, von denen ich viel gelernt habe. Auch, wie ich es selbst nicht machen will.</p>
+      <p>Heute arbeite ich mit dem, was mich selbst getragen hat. Naturverbunden, mit dem Körper, den Zyklen und den Elementen. Ich höre tief hin, lese Zeichen und achte auf Synchronizitäten. Ich vertraue der Weisheit des Körpers.</p>
+      <p class="no">Bei mir musst du nichts leisten. Im Prozess kannst du nichts falsch machen.</p>
+      <ul class="cred">
+        <li><i class="ph-light ph-moon-stars"></i>Astrofacilitator-Ausbildung bei Verena Borell</li>
+        <li><i class="ph-light ph-circles-three"></i>Ausbildung zur Frauenkreisleiterin</li>
+        <li><i class="ph-light ph-hand-heart"></i>3 Jahre Begleitung von Frauen, 1:1 und im Kreis</li>
+        <li><i class="ph-light ph-mountains"></i>Retreats</li>
+        <li><i class="ph-light ph-yin-yang"></i>Inspiriert von Tantra und Daoismus</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="n num">(08)</p>
+      <div class="h"><p class="lab">Fragen</p><h2 class="disp" style="margin-top:14px">Was du wissen möchtest.</h2></div>
+    </div>
+    <div class="faq rv">
+      <details><summary>Brauche ich Vorwissen in Astrologie?<i class="ph-light ph-plus"></i></summary><p>Nein. Ich übersetze dein Chart in deine Sprache. Du musst weder dein Sternzeichen noch deinen Aszendenten kennen.</p></details>
+      <details><summary>Was brauchst du von mir für mein Chart?<i class="ph-light ph-plus"></i></summary><p>Dein Geburtsdatum, den Ort und möglichst die genaue Uhrzeit. Die Uhrzeit steht oft in der Geburtsurkunde.</p></details>
+      <details><summary>Ist das esoterisch?<i class="ph-light ph-plus"></i></summary><p>Ich mache keine Vorhersagen und habe keine Dogmen. Dein Horoskop ist ein Werkzeug, um dich selbst besser zu verstehen. Was davon für dich stimmt, entscheidest du.</p></details>
+      <details><summary>Ist das Therapie?<i class="ph-light ph-plus"></i></summary><p>Nein. Hier geht es um Eigenmacht und Selbstverantwortung: du lernst, dir selbst zu vertrauen. Wenn du schon in Therapie bist, kann diese Arbeit gut dazu passen. Sie ersetzt keine.</p></details>
+      <details><summary>Ich weiß nicht, ob ich mich öffnen kann.<i class="ph-light ph-plus"></i></summary><p>Vertrauen braucht Zeit, deshalb nehmen wir sie uns. Alles darf da sein, alles darf angesprochen werden, alles bleibt vertraulich. Du bestimmst Tempo und Tiefe.</p></details>
+      <details><summary>Geht Körperarbeit online?<i class="ph-light ph-plus"></i></summary><p>Ja. Dein sicherster Raum ist dein Zuhause, und genau den nutzen wir. Viele Frauen finden es dort leichter als in einem fremden Raum. Persönlich in Berlin geht auch, gegen Aufpreis.</p></details>
+      <details><summary>Was passiert im Kennenlerngespräch?<i class="ph-light ph-plus"></i></summary><p>Wir sprechen 20 Minuten online. Du erzählst, wo du gerade stehst, ich erzähle, wie ich arbeite. Danach entscheidest du in Ruhe. Es gibt keinen Verkaufsdruck.</p></details>
+      <details><summary>Was, wenn ich mir das gerade nicht leisten kann?<i class="ph-light ph-plus"></i></summary><p>Starte mit dem kostenlosen Self Love Guide, dem Frauenkreis oder einer Einzelsession nach deinen Möglichkeiten. Für die Begleitung gibt es Solidarplätze. Schreib mir einfach.</p></details>
+      <details><summary>Was, wenn es nach der ersten Session nicht passt?<i class="ph-light ph-plus"></i></summary><p>Dann zahlst du nur diese eine Session.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- SCHLUSS -->
+<section class="sec end" id="kennenlernen">
+  <div class="wrap">
+    <div class="g">
+      <div class="side lab" style="text-align:left;opacity:.85">Körper<br>Sterne<br>Ritual</div>
+      <div class="rv">
+        <div class="arch"><img src="assets/DSCF2277.jpg" alt="Larissa lächelt und hält eine Kerze"></div>
+        <h2 class="disp" style="margin-top:40px">Du musst nicht warten, bis es ruhiger wird.</h2>
+        <p class="sub">90 Minuten alle zwei Wochen, von zuhause aus. Der erste Schritt sind 20 Minuten.</p>
+        <a class="btn" href="#kennenlernen"><i class="d"></i><span>Kennenlerngespräch buchen</span></a>
+        <p class="soft">20 Minuten · online · unverbindlich</p>
+      </div>
+      <div class="side lab" style="text-align:right;opacity:.85">Berlin<br>und<br>online</div>
+    </div>
+    <div class="guide rv" id="guide">
+      <p class="lab">Noch nicht so weit?</p>
+      <p class="it" style="font-size:24px;margin-top:8px">Hol dir den kostenlosen Self Love Guide.</p>
+      <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Danke, kommt bald';">
+        <input type="email" required placeholder="deine@email.de" aria-label="E-Mail-Adresse">
+        <button type="submit">Guide schicken</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="tex-oliv">
+  <div class="wrap g">
+    <div><p class="wm">infinite weys</p><p class="lab" style="margin-top:12px">Larissa Weyres · Berlin</p></div>
+    <p class="small">Instagram<br><a href="#">@lariwey</a></p>
+    <p class="small"><a href="impressum.html">Impressum</a><br><a href="#">Datenschutz</a></p>
+    <p class="disc">Diese Begleitung ersetzt keine ärztliche oder psychotherapeutische Behandlung. Icons: Phosphor (Platzhalter, bis die eigenen Stempel-Symbole fertig sind).</p>
+  </div>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('on',window.scrollY>window.innerHeight*0.6);
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
